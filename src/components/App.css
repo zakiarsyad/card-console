@@ -1,0 +1,37 @@
+.app {
+  display: grid;
+  grid-template-columns: var(--col-left) 1fr;
+  height: 100%;
+}
+
+.scenario-col {
+  background: var(--bg-surface-2);
+  border-right: 1px solid var(--border-subtle);
+  overflow-y: auto;
+}
+
+.pipeline-col {
+  display: grid;
+  grid-template-rows: var(--topbar-h) 1fr auto var(--log-h);
+  background: var(--bg-surface-2);
+  min-width: 0;
+}
+
+.topbar {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pipeline-stage {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.status-panel {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.log-strip {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+  overflow-y: auto;
+}
