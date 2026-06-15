@@ -6,7 +6,7 @@ export const duplicateSequential: ScenarioDefinition = {
   group: 'idempotency',
   concept: 'Idempotency key dedup',
   description:
-    'Customer double-clicks Pay. The second request finds the existing idempotency key and returns the cached 200 without re-processing. The dot stops at Payment API.',
+    'Customer double-clicks Pay. The second request finds the existing idempotency key and returns the cached 200 without re-processing. The dot stops at Core Payment.',
   steps: [
     { kind: 'traverse', from: 'merchant', to: 'api-gateway', delayMs: 220,
       logEntry: { node: 'merchant', message: 'request #1 · idem pay_syn_05', level: 'info' } },

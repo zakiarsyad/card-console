@@ -6,7 +6,7 @@ export const nonCriticalConsumerDown: ScenarioDefinition = {
   group: 'degradation',
   concept: 'Optional vs critical consumers',
   description:
-    'Notification Service is fully down and its events DLQ. Ledger, Risk Engine, and Webhook Service complete; the payment still succeeds.',
+    'Notification Service is fully down and its events DLQ. Ledger, Risk Engine, and Dispatcher complete; the payment still succeeds.',
   steps: [
     { kind: 'traverse', from: 'merchant', to: 'api-gateway', delayMs: 220,
       logEntry: { node: 'merchant', message: 'POST /v1/payments · idem pay_syn_14', level: 'info' } },

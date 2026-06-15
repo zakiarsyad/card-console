@@ -5,11 +5,11 @@ Visual language for the simulation. All values must live in `tokens.css` — nev
 ## Design principles
 
 - **Dark, minimal, technical** — looks like a developer tool, not a marketing page
-- **Color encodes grouping** — a node's color shows which party group it belongs to:
-  External (steel blue), Internal (slate grey), Dead-end (red). Two nodes keep a semantic
-  accent because their role carries meaning: Ledger (green = accounting) and Webhook Service
-  (red = delivery / circuit breaker). The same color is used everywhere a node appears:
-  SVG border + label, log strip label, status panel, and the dot it emits.
+- **Color encodes grouping** — a node's color shows which party group it belongs to, and
+  nothing else: External (steel blue), Internal (slate grey), Dead-end (red). Red is reserved
+  exclusively for the dead-end (DLQ); failure states are shown dynamically via node state
+  colors (error / dlq), not by a node's static color. The same color is used everywhere a node
+  appears: SVG border + label, log strip label, status panel, and the dot it emits.
 - **UI accent is separate** — buttons, selection, and focus use `--accent-primary` (blue),
   which is independent of node colors so the chrome stays consistent regardless of grouping.
 - **Motion tells the story** — the dot movement is the primary communication medium; everything
@@ -47,7 +47,7 @@ Visual language for the simulation. All values must live in `tokens.css` — nev
   --group-internal: #79828f;   /* slate grey — internal services */
   --group-deadend:  #e07070;   /* red — DLQ */
 
-  /* ── Node accent = group color, with semantic overrides for Ledger & Webhook ── */
+  /* ── Node accent = group color. Pure grouping: red reserved for the dead-end. ── */
   --color-merchant:             var(--group-external);
   --color-card-network:         var(--group-external);
   --color-api-gateway:          var(--group-internal);
@@ -55,10 +55,10 @@ Visual language for the simulation. All values must live in `tokens.css` — nev
   --color-database:             var(--group-internal);
   --color-outbox-worker:        var(--group-internal);
   --color-event-bus:            var(--group-internal);
-  --color-ledger:               #4caf87;   /* semantic: accounting / money */
+  --color-ledger:               var(--group-internal);
   --color-risk-engine:          var(--group-internal);
   --color-notification-service: var(--group-internal);
-  --color-webhook-service:      #e07070;   /* semantic: delivery / circuit breaker */
+  --color-webhook-service:      var(--group-internal);
   --color-dlq:                  var(--group-deadend);
 
   /* Node background tints (very subtle) */

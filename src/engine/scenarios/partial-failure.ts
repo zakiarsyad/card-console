@@ -6,7 +6,7 @@ export const partialFailure: ScenarioDefinition = {
   group: 'consumer-failures',
   concept: 'Consumer isolation',
   description:
-    'Risk Engine throws, retries, and lands in the DLQ. Ledger, Notification, and Webhook Service complete normally — consumers are isolated from each other.',
+    'Risk Engine throws, retries, and lands in the DLQ. Ledger, Notification, and Dispatcher complete normally — consumers are isolated from each other.',
   steps: [
     { kind: 'traverse', from: 'merchant', to: 'api-gateway', delayMs: 220,
       logEntry: { node: 'merchant', message: 'POST /v1/payments · idem pay_syn_08', level: 'info' } },

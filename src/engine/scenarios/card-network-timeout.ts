@@ -6,7 +6,7 @@ export const cardNetworkTimeout: ScenarioDefinition = {
   group: 'authorization',
   concept: 'Timeout + fail-fast on external calls',
   description:
-    'Card Network never responds. Payment API cuts off at 5s and returns a decline. The log shows the timeout countdown.',
+    'Card Network never responds. Core Payment cuts off at 5s and returns a decline. The log shows the timeout countdown.',
   steps: [
     { kind: 'traverse', from: 'merchant', to: 'api-gateway', delayMs: 220,
       logEntry: { node: 'merchant', message: 'POST /v1/payments · idem pay_syn_04', level: 'info' } },

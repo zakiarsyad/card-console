@@ -24,7 +24,7 @@
   --group-internal: #79828f;   /* slate grey — internal services */
   --group-deadend:  #e07070;   /* red — DLQ */
 
-  /* ── Node accent = its group color, with semantic overrides for Ledger & Webhook ── */
+  /* ── Node accent = its group color. Pure grouping: red is reserved for the dead-end. ── */
   --color-merchant:             var(--group-external);
   --color-card-network:         var(--group-external);
   --color-api-gateway:          var(--group-internal);
@@ -32,10 +32,10 @@
   --color-database:             var(--group-internal);
   --color-outbox-worker:        var(--group-internal);
   --color-event-bus:            var(--group-internal);
-  --color-ledger:               #4caf87;   /* semantic: accounting / money */
+  --color-ledger:               var(--group-internal);
   --color-risk-engine:          var(--group-internal);
   --color-notification-service: var(--group-internal);
-  --color-webhook-service:      #e07070;   /* semantic: delivery / circuit breaker */
+  --color-webhook-service:      var(--group-internal);
   --color-dlq:                  var(--group-deadend);
 
   /* ── Node background tints ── */

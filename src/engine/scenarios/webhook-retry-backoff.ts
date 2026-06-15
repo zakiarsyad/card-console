@@ -6,7 +6,7 @@ export const webhookRetryBackoff: ScenarioDefinition = {
   group: 'delivery',
   concept: 'Exponential backoff with jitter',
   description:
-    'Merchant endpoint returns 503. Webhook Service retries with exponential backoff — 1s → 5s → 15s, each with ±20% jitter. Succeeds on attempt 3.',
+    'Merchant endpoint returns 503. Dispatcher retries with exponential backoff — 1s → 5s → 15s, each with ±20% jitter. Succeeds on attempt 3.',
   steps: [
     { kind: 'traverse', from: 'merchant', to: 'api-gateway', delayMs: 200 },
     { kind: 'traverse', from: 'api-gateway', to: 'payment-api', delayMs: 200,

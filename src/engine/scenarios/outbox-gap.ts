@@ -6,7 +6,7 @@ export const outboxGap: ScenarioDefinition = {
   group: 'data-integrity',
   concept: 'Transactional outbox recovery',
   description:
-    'Payment API writes the outbox row, then the Outbox Worker crashes before publishing. On restart it picks up the undispatched row and publishes late but correctly. Nothing lost.',
+    'Core Payment writes the outbox row, then the Outbox Worker crashes before publishing. On restart it picks up the undispatched row and publishes late but correctly. Nothing lost.',
   steps: [
     { kind: 'traverse', from: 'merchant', to: 'api-gateway', delayMs: 220,
       logEntry: { node: 'merchant', message: 'POST /v1/payments · idem pay_syn_13', level: 'info' } },
