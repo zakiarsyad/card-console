@@ -25,13 +25,13 @@ Living checklist. Check off as you go. Sync with PLAN.md.
 - [x] SVG scales with column width via `viewBox` + `preserveAspectRatio`
 
 ## M2 — Scenario list
-- [ ] `ScenarioDefinition` type defined in `types.ts`
-- [ ] All 21 scenario stubs in `src/engine/scenarios/` (id, name, group, concept, description, empty steps)
-- [ ] `src/engine/scenarios/index.ts` exports all as array
-- [ ] `ScenarioList.tsx` — left column, scenarios grouped by engineering concept
-- [ ] Clicking a scenario selects it, shows concept + description
-- [ ] Run button below list — disabled while simulation running
-- [ ] Speed control in pipeline header (0.5×, 1×, 2×, instant)
+- [x] `ScenarioDefinition` type defined in `types.ts` (plus full engine type set)
+- [x] All 21 scenario stubs in `src/engine/scenarios/` (id, name, group, concept, description, empty steps)
+- [x] `src/engine/scenarios/index.ts` exports all as array
+- [x] `ScenarioList.tsx` — left column, scenarios grouped by engineering concept
+- [x] Clicking a scenario selects it, shows concept + description (left footer + topbar)
+- [x] Run button below list — disabled while simulation running (also disabled until a scenario is selected)
+- [x] Speed control in pipeline header (0.5×, 1×, 2×, instant)
 
 ## M3 — Simulation engine
 - [ ] `src/engine/runner.ts` — `runScenario()` implemented
