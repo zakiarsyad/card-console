@@ -1,0 +1,51 @@
+.log-strip {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+}
+
+.log-empty {
+  padding: var(--space-3);
+  color: var(--text-muted);
+}
+
+.log-list {
+  list-style: none;
+  padding: var(--space-1) 0;
+}
+
+.log-row {
+  display: grid;
+  grid-template-columns: 58px 128px 1fr;
+  gap: var(--space-2);
+  padding: 1px var(--space-3);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.log-offset {
+  color: var(--text-dim);
+  text-align: right;
+}
+
+.log-node {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.log-msg {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.log-row[data-level='warn'] .log-msg {
+  color: var(--status-warn);
+}
+
+.log-row[data-level='error'] .log-msg {
+  color: var(--status-error);
+}

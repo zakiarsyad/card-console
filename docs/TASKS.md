@@ -74,21 +74,21 @@ Living checklist. Check off as you go. Sync with PLAN.md.
 - [x] `prefers-reduced-motion`: dots jump to end, no pulse
 
 ## M5 — Log strip
-- [ ] `LogStrip.tsx` — scrolling list at bottom of pipeline column
-- [ ] Each row: `+{offsetMs}ms`, node name (colored), message
-- [ ] Node name color matches `--color-{node}` token
-- [ ] Auto-scrolls to bottom on new entry
-- [ ] Cleared on reset
-- [ ] Empty state: `— select a scenario and press Run —`
+- [x] `LogStrip.tsx` — scrolling list at bottom of pipeline column
+- [x] Each row: `+{offsetMs}ms`, node name (colored), message
+- [x] Node name color matches `--color-{node}` token
+- [x] Auto-scrolls to bottom on new entry
+- [x] Cleared on reset
+- [x] Empty state: `— select a scenario and press Run —`
 
 ## M6 — Status panel
-- [ ] `StatusPanel.tsx` — below or alongside log strip
-- [ ] Per-consumer state: idle / active / done / error
-- [ ] CB state badge: CLOSED / OPEN / HALF-OPEN (colored)
-- [ ] DLQ count — increments as events land
-- [ ] Replay button — appears when DLQ > 0, triggers `dlq-replay` scenario
-- [ ] Queue depth counter (for backpressure scenario)
-- [ ] All cleared on reset
+- [x] `StatusPanel.tsx` — below or alongside log strip
+- [x] Per-consumer state: idle / active / done / error
+- [x] CB state badge: CLOSED / OPEN / HALF-OPEN (colored)
+- [x] DLQ count — increments as events land
+- [x] Replay button — appears when DLQ > 0, triggers `dlq-replay` scenario
+- [x] Queue depth counter (for backpressure scenario)
+- [x] All cleared on reset
 
 ## M7 — All 21 scenarios verified
 - [ ] payment-success — full fan-out, all green

@@ -54,13 +54,3 @@
   min-height: 0;
   overflow: hidden;
 }
-
-.status-panel {
-  border-top: 1px solid var(--border-subtle);
-}
-
-.log-strip {
-  border-top: 1px solid var(--border-subtle);
-  background: var(--bg-base);
-  overflow-y: auto;
-}

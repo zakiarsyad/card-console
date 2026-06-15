@@ -4,6 +4,8 @@ import { SCENARIOS, getScenario } from '../engine/scenarios';
 import { useSimulation } from '../hooks/useSimulation';
 import { ScenarioList } from './ScenarioList';
 import { SpeedControl } from './SpeedControl';
+import { LogStrip } from './LogStrip';
+import { StatusPanel } from './StatusPanel';
 import { TopologySVG } from './topology/TopologySVG';
 import './App.css';
 
@@ -23,6 +25,11 @@ export function App() {
 
   const handleRun = () => {
     if (selectedId) sim.run(selectedId);
+  };
+
+  const handleReplay = () => {
+    setSelectedId('dlq-replay');
+    sim.run('dlq-replay');
   };
 
   return (
@@ -51,8 +58,15 @@ export function App() {
         <div className="pipeline-stage">
           <TopologySVG svgRef={sim.svgRef} nodeStates={sim.nodeStates} cbState={sim.cbState} />
         </div>
-        <div className="status-panel" />
-        <div className="log-strip" role="log" aria-live="polite" />
+        <StatusPanel
+          nodeStates={sim.nodeStates}
+          cbState={sim.cbState}
+          dlqCount={sim.dlqCount}
+          queueDepth={sim.queueDepth}
+          running={running}
+          onReplay={handleReplay}
+        />
+        <LogStrip logs={sim.logs} />
       </main>
     </div>
   );
