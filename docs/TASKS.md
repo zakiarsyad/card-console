@@ -126,7 +126,7 @@ Living checklist. Check off as you go. Sync with PLAN.md.
 - [x] Favicon
 
 ## M9 — Deploy
-- [ ] `vite build` passes cleanly
-- [ ] Deployed to Vercel / Netlify
+- [x] `vite build` passes cleanly (316 KB total, 95 KB gzip — under 500 KB)
+- [ ] Deployed to Vercel / Netlify (needs your account auth — see README)
 - [ ] URL confirmed live
-- [ ] Link added to portfolio / CV / GitHub README
+- [ ] Link added to portfolio / CV / GitHub README (README has a placeholder for the URL)
