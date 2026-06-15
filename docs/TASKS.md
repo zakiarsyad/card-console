@@ -117,13 +117,13 @@ Living checklist. Check off as you go. Sync with PLAN.md.
 - [ ] Manual Firefox + Safari spot-check (automated verification covers Chromium/Chrome via scripts/verify-scenarios.mjs)
 
 ## M8 — Polish
-- [ ] `<title>console — payment processor internals</title>`
-- [ ] `<meta name="description">` set
-- [ ] Tab order: scenario list → Run → speed control
-- [ ] All interactive elements keyboard accessible
-- [ ] `prefers-reduced-motion` tested
-- [ ] No console errors or warnings in production build
-- [ ] Favicon
+- [x] `<title>console — payment processor internals</title>`
+- [x] `<meta name="description">` set
+- [x] Tab order: scenario list → Run → speed control
+- [x] All interactive elements keyboard accessible
+- [x] `prefers-reduced-motion` tested
+- [x] No console errors or warnings in production build
+- [x] Favicon
 
 ## M9 — Deploy
 - [ ] `vite build` passes cleanly

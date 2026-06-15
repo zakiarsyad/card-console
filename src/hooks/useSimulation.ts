@@ -76,7 +76,8 @@ export function useSimulation(speed: SpeedMultiplier) {
       setStatus('running');
 
       const offsets = cumulativeOffsets(def);
-      const activeSpeed = speedRef.current;
+      // Reduced motion: collapse the whole timeline so the final state is applied immediately.
+      const activeSpeed = prefersReducedMotion() ? Infinity : speedRef.current;
       const svg = svgRef.current;
 
       const emit = (e: SimEvent) => {
