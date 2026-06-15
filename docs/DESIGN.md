@@ -5,8 +5,13 @@ Visual language for the simulation. All values must live in `tokens.css` — nev
 ## Design principles
 
 - **Dark, minimal, technical** — looks like a developer tool, not a marketing page
-- **Color encodes meaning** — each pipeline node has one consistent color used everywhere:
-  SVG border, log strip label, status panel
+- **Color encodes grouping** — a node's color shows which party group it belongs to:
+  External (steel blue), Internal (slate grey), Dead-end (red). Two nodes keep a semantic
+  accent because their role carries meaning: Ledger (green = accounting) and Webhook Service
+  (red = delivery / circuit breaker). The same color is used everywhere a node appears:
+  SVG border + label, log strip label, status panel, and the dot it emits.
+- **UI accent is separate** — buttons, selection, and focus use `--accent-primary` (blue),
+  which is independent of node colors so the chrome stays consistent regardless of grouping.
 - **Motion tells the story** — the dot movement is the primary communication medium; everything
   else supports it
 - **Density over decoration** — pack information tightly; use whitespace to separate concern
@@ -34,19 +39,27 @@ Visual language for the simulation. All values must live in `tokens.css` — nev
   --text-muted:     #444;
   --text-dim:       #2a2a2a;
 
-  /* ── Node accent colors (border + label in SVG, log strip, status panel) ── */
-  --color-merchant:             #555;      /* dim grey — external party */
-  --color-card-network:         #7ba3cc;   /* steel blue — external partner */
-  --color-api-gateway:          #666;      /* neutral grey */
-  --color-payment-api:          #5b8dff;   /* blue */
-  --color-database:             #888;      /* neutral */
-  --color-outbox-worker:        #666;      /* neutral grey */
-  --color-event-bus:            #aaa;      /* light grey */
-  --color-ledger:               #4caf87;   /* green */
-  --color-risk-engine:          #9b7dff;   /* purple */
-  --color-notification-service: #e09940;   /* amber */
-  --color-webhook-service:      #e07070;   /* red */
-  --color-dlq:                  #e07070;   /* red — dead end */
+  /* ── UI accent (buttons, selection, focus) — independent of node colors ── */
+  --accent-primary: #5b8dff;
+
+  /* ── Party group colors — color encodes group membership ── */
+  --group-external: #7ba3cc;   /* steel blue — Merchant, Card Network */
+  --group-internal: #79828f;   /* slate grey — internal services */
+  --group-deadend:  #e07070;   /* red — DLQ */
+
+  /* ── Node accent = group color, with semantic overrides for Ledger & Webhook ── */
+  --color-merchant:             var(--group-external);
+  --color-card-network:         var(--group-external);
+  --color-api-gateway:          var(--group-internal);
+  --color-payment-api:          var(--group-internal);
+  --color-database:             var(--group-internal);
+  --color-outbox-worker:        var(--group-internal);
+  --color-event-bus:            var(--group-internal);
+  --color-ledger:               #4caf87;   /* semantic: accounting / money */
+  --color-risk-engine:          var(--group-internal);
+  --color-notification-service: var(--group-internal);
+  --color-webhook-service:      #e07070;   /* semantic: delivery / circuit breaker */
+  --color-dlq:                  var(--group-deadend);
 
   /* Node background tints (very subtle) */
   --bg-payment-api:          #0f1825;

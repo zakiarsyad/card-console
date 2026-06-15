@@ -21,14 +21,14 @@ export interface NodeMeta {
 export const NODES: NodeMeta[] = [
   { id: 'merchant', label: 'Merchant', sublabel: 'external', cx: 100, cy: 62, tier: 'primary' },
   { id: 'api-gateway', label: 'API Gateway', sublabel: 'rate limit · HMAC', cx: 310, cy: 62, tier: 'primary' },
-  { id: 'payment-api', label: 'Payment API', sublabel: 'idempotency · outbox', cx: 530, cy: 62, tier: 'primary', tinted: true, hasDb: true },
+  { id: 'payment-api', label: 'Payment API', sublabel: 'idempotency · outbox', cx: 530, cy: 62, tier: 'primary', hasDb: true },
   { id: 'card-network', label: 'Card Network', sublabel: 'Visa / MC', cx: 850, cy: 62, tier: 'primary' },
   { id: 'database', label: 'Database', sublabel: 'Postgres', cx: 410, cy: 196, tier: 'secondary' },
   { id: 'outbox-worker', label: 'Outbox Worker', sublabel: 'SKIP LOCKED', cx: 640, cy: 196, tier: 'secondary' },
   { id: 'event-bus', label: 'Event Bus', sublabel: 'NATS JetStream', cx: 640, cy: 322, tier: 'secondary' },
   { id: 'ledger', label: 'Ledger', sublabel: 'double-entry', cx: 150, cy: 454, tier: 'primary', tinted: true, hasDb: true },
-  { id: 'risk-engine', label: 'Risk Engine', sublabel: 'fraud scoring', cx: 390, cy: 454, tier: 'primary', tinted: true, hasDb: true },
-  { id: 'notification-service', label: 'Notification', sublabel: 'email / SMS', cx: 640, cy: 454, tier: 'primary', tinted: true, hasDb: true },
+  { id: 'risk-engine', label: 'Risk Engine', sublabel: 'fraud scoring', cx: 390, cy: 454, tier: 'primary', hasDb: true },
+  { id: 'notification-service', label: 'Notification', sublabel: 'email / SMS', cx: 640, cy: 454, tier: 'primary', hasDb: true },
   { id: 'webhook-service', label: 'Webhook Service', sublabel: 'HMAC · retry · CB', cx: 884, cy: 454, tier: 'primary', tinted: true },
   { id: 'dlq', label: 'DLQ', sublabel: 'dead-letter', cx: 500, cy: 592, tier: 'deadend' },
 ];

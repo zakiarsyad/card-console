@@ -22,7 +22,7 @@
 }
 
 .speed-opt.is-active {
-  background: var(--color-payment-api);
+  background: var(--accent-primary);
   color: var(--bg-base);
   font-weight: 700;
 }
