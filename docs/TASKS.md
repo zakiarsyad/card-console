@@ -63,15 +63,15 @@ Living checklist. Check off as you go. Sync with PLAN.md.
 - [x] Unit tests: step ordering, fanout parallelism, instant mode, reset
 
 ## M4 — Animation layer
-- [ ] `src/animation/topology.ts` — `PATH_IDS` for all 12 node pairs
-- [ ] `src/animation/dot.ts` — `animateDot(pathId, color, durationMs)` via GSAP MotionPath
-- [ ] Multiple concurrent dots supported (each independent `<circle>`)
-- [ ] Node pulse on dot arrival — CSS class toggle, opacity flash
-- [ ] CB badge text updates on `state` step
-- [ ] Node state badge updates (idle / active / done / error / dlq)
-- [ ] Instant mode: GSAP `timeScale(Infinity)`, final state applied immediately
-- [ ] `useSimulation.ts` — wires runner → React state + animation
-- [ ] `prefers-reduced-motion`: dots jump to end, no pulse
+- [x] `src/animation/topology.ts` — `PATH_IDS` for all 12 node pairs
+- [x] `src/animation/dot.ts` — `animateDot(pathId, color, durationMs)` via GSAP MotionPath
+- [x] Multiple concurrent dots supported (each independent `<circle>`)
+- [x] Node pulse on dot arrival — CSS class toggle, opacity flash
+- [x] CB badge text updates on `state` step
+- [x] Node state badge updates (idle / active / done / error / dlq)
+- [x] Instant mode: GSAP `timeScale(Infinity)`, final state applied immediately
+- [x] `useSimulation.ts` — wires runner → React state + animation
+- [x] `prefers-reduced-motion`: dots jump to end, no pulse
 
 ## M5 — Log strip
 - [ ] `LogStrip.tsx` — scrolling list at bottom of pipeline column

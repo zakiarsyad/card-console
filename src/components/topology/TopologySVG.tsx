@@ -1,3 +1,5 @@
+import clsx from 'clsx';
+import type { CBState, NodeId, NodeState } from '../../engine/types';
 import {
   NODES,
   EDGES,
@@ -11,6 +13,18 @@ import {
 } from './nodes';
 import './topology.css';
 
+const CB_COLOR: Record<CBState, string> = {
+  CLOSED: 'var(--cb-closed)',
+  OPEN: 'var(--cb-open)',
+  'HALF-OPEN': 'var(--cb-half-open)',
+};
+
+interface Props {
+  svgRef?: React.Ref<SVGSVGElement>;
+  nodeStates?: Record<NodeId, NodeState>;
+  cbState?: CBState;
+}
+
 function nodeFill(n: NodeMeta): string {
   return n.tinted ? `var(--bg-${n.id})` : 'var(--bg-surface)';
 }
@@ -20,12 +34,12 @@ function strokeWidth(n: NodeMeta): number {
   return 1.5;
 }
 
-function Node({ n }: { n: NodeMeta }) {
+function Node({ n, state }: { n: NodeMeta; state: NodeState }) {
   const x = n.cx - NODE_W / 2;
   const y = n.cy - NODE_H / 2;
   const accent = `var(--color-${n.id})`;
   return (
-    <g className="node" data-node={n.id}>
+    <g className={clsx('node', `state-${state}`)} data-node={n.id}>
       <title>{`${n.label} — ${n.sublabel}`}</title>
       <rect
         className="node-box"
@@ -71,17 +85,18 @@ function DbBadge({ cx, cy }: { cx: number; cy: number }) {
   );
 }
 
-function CbBadge() {
+function CbBadge({ cbState }: { cbState: CBState }) {
   const webhook = NODES.find((n) => n.id === 'webhook-service')!;
-  const w = 60;
+  const w = 78;
   const h = 16;
   const x = webhook.cx - w / 2;
   const y = webhook.cy - NODE_H / 2 - h - 6;
+  const color = CB_COLOR[cbState];
   return (
-    <g className="cb-badge" data-cb="CLOSED">
-      <rect x={x} y={y} width={w} height={h} rx={3} fill="var(--bg-surface)" stroke="var(--cb-closed)" strokeWidth={1} />
-      <text className="cb-label" x={webhook.cx} y={y + h / 2 + 3} fill="var(--cb-closed)">
-        CLOSED
+    <g className="cb-badge" data-cb={cbState}>
+      <rect x={x} y={y} width={w} height={h} rx={3} fill="var(--bg-surface)" stroke={color} strokeWidth={1} />
+      <text className="cb-label" x={webhook.cx} y={y + h / 2 + 3} fill={color}>
+        {cbState}
       </text>
     </g>
   );
@@ -96,9 +111,11 @@ function RetryArc() {
   return <path className="retry-arc" d={d} fill="none" stroke="var(--color-webhook-service)" />;
 }
 
-export function TopologySVG() {
+export function TopologySVG({ svgRef, nodeStates, cbState = 'CLOSED' }: Props) {
+  const stateOf = (id: NodeId): NodeState => nodeStates?.[id] ?? 'idle';
   return (
     <svg
+      ref={svgRef}
       className="topology"
       viewBox={`0 0 ${VIEWBOX_W} ${VIEWBOX_H}`}
       preserveAspectRatio="xMidYMid meet"
@@ -137,11 +154,11 @@ export function TopologySVG() {
 
       <g className="nodes">
         {NODES.map((n) => (
-          <Node key={n.id} n={n} />
+          <Node key={n.id} n={n} state={stateOf(n.id)} />
         ))}
       </g>
 
-      <CbBadge />
+      <CbBadge cbState={cbState} />
     </svg>
   );
 }

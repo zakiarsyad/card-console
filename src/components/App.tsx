@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { SpeedMultiplier } from '../engine/types';
 import { SCENARIOS, getScenario } from '../engine/scenarios';
+import { useSimulation } from '../hooks/useSimulation';
 import { ScenarioList } from './ScenarioList';
 import { SpeedControl } from './SpeedControl';
 import { TopologySVG } from './topology/TopologySVG';
@@ -9,12 +10,19 @@ import './App.css';
 export function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [speed, setSpeed] = useState<SpeedMultiplier>(1);
-  const [running] = useState(false);
+  const sim = useSimulation(speed);
 
   const selected = selectedId ? getScenario(selectedId) : undefined;
+  const running = sim.status === 'running';
+
+  const handleSelect = (id: string) => {
+    if (running) return;
+    setSelectedId(id);
+    sim.reset();
+  };
 
   const handleRun = () => {
-    // Wired to the simulation engine in M4.
+    if (selectedId) sim.run(selectedId);
   };
 
   return (
@@ -23,7 +31,7 @@ export function App() {
         scenarios={SCENARIOS}
         selectedId={selectedId}
         running={running}
-        onSelect={setSelectedId}
+        onSelect={handleSelect}
         onRun={handleRun}
       />
       <main className="pipeline-col">
@@ -41,7 +49,7 @@ export function App() {
           <SpeedControl speed={speed} onChange={setSpeed} />
         </header>
         <div className="pipeline-stage">
-          <TopologySVG />
+          <TopologySVG svgRef={sim.svgRef} nodeStates={sim.nodeStates} cbState={sim.cbState} />
         </div>
         <div className="status-panel" />
         <div className="log-strip" role="log" aria-live="polite" />

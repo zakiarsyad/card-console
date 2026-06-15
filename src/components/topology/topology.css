@@ -21,7 +21,29 @@
 }
 
 .node-box {
-  transition: opacity var(--transition-ui) ease;
+  opacity: 0.5;
+  transition: opacity var(--transition-ui) ease, stroke var(--transition-ui) ease;
+}
+
+.node.state-active .node-box,
+.node.state-done .node-box {
+  opacity: 1;
+}
+
+.node.state-error .node-box,
+.node.state-dlq .node-box {
+  opacity: 1;
+  stroke: var(--status-error);
+}
+
+.dot {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node-box {
+    transition: none;
+  }
 }
 
 .node-label {
