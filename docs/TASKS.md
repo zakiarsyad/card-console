@@ -12,17 +12,17 @@ Living checklist. Check off as you go. Sync with PLAN.md.
 - [ ] Deploy to Vercel — confirm build passes and URL is live (build passes; deploy deferred to M9 — needs account auth)
 
 ## M1 — Static topology
-- [ ] `src/engine/types.ts` — `NodeId` type with all 12 parties
-- [ ] `src/components/topology/nodes.ts` — node positions, colors, metadata
-- [ ] `src/components/topology/TopologySVG.tsx` — SVG with all 12 nodes and paths
-- [ ] All nodes: `<g data-node="node-id">` + `<rect>` + `<text>`
-- [ ] All paths have stable `id` attributes matching `PATH_IDS` in `topology.ts`
-- [ ] Fan-out paths (Event Bus → 4 consumers) as cubic Bézier curves
-- [ ] Retry arc on Webhook Service (dashed, loops back)
-- [ ] DLQ connections from Webhook Service, Risk Engine, Notification Service (dashed)
-- [ ] CB badge on Webhook Service — static "CLOSED"
-- [ ] Database mini-node attached to Payment API and each consumer
-- [ ] SVG scales with column width via `viewBox` + `preserveAspectRatio`
+- [x] `src/engine/types.ts` — `NodeId` type with all 12 parties
+- [x] `src/components/topology/nodes.ts` — node positions, colors, metadata + edge geometry
+- [x] `src/components/topology/TopologySVG.tsx` — SVG with all 12 nodes and paths
+- [x] All nodes: `<g data-node="node-id">` + `<rect>` + `<text>`
+- [x] All paths have stable `id` attributes matching `PATH_IDS` in `topology.ts` (derived from one source; guarded by `topology.test.ts`)
+- [x] Fan-out paths (Event Bus → 4 consumers) as cubic Bézier curves
+- [x] Retry arc on Webhook Service (dashed, loops back)
+- [x] DLQ connections from Webhook Service, Risk Engine, Notification Service (dashed)
+- [x] CB badge on Webhook Service — static "CLOSED"
+- [x] Database mini-node attached to Payment API and each consumer
+- [x] SVG scales with column width via `viewBox` + `preserveAspectRatio`
 
 ## M2 — Scenario list
 - [ ] `ScenarioDefinition` type defined in `types.ts`
