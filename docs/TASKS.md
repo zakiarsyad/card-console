@@ -91,29 +91,30 @@ Living checklist. Check off as you go. Sync with PLAN.md.
 - [x] All cleared on reset
 
 ## M7 — All 21 scenarios verified
-- [ ] payment-success — full fan-out, all green
-- [ ] burst — 10 concurrent dots, partitioned
-- [ ] auth-approved-capture — two-phase, two events at Merchant
-- [ ] auth-declined — dot stops at Card Network
-- [ ] card-network-timeout — countdown in log, fail-fast
-- [ ] duplicate-sequential — second dot stops at Payment API
-- [ ] concurrent-duplicates — two dots arrive simultaneously, one rejected
-- [ ] merchant-retry — same outcome, log shows idempotency key match
-- [ ] partial-failure — Risk Engine DLQs, others complete
-- [ ] consumer-redelivery — redelivery absorbed, no double post
-- [ ] poison-message — dot disappears at Event Bus, stream continues
-- [ ] slow-consumer — ack timeout, redelivery, idempotency
-- [ ] webhook-retry-backoff — 3 attempts, succeeds on 3rd, jitter in log
-- [ ] max-retries-dlq — 5 failures, DLQ: 1, Replay appears
-- [ ] circuit-breaker — CB badge cycles CLOSED → OPEN → HALF-OPEN → CLOSED
-- [ ] dlq-replay — re-enters at Outbox Worker, same corr ID in log
-- [ ] reconciliation-drift — DRIFT badge on Ledger
-- [ ] outbox-gap — gap then recovery, nothing lost
-- [ ] non-critical-consumer-down — Notification DLQs, payment completes
-- [ ] rate-limit — dot stops at API Gateway, 429 in log
-- [ ] backpressure — queue depth grows and drains
-- [ ] Reset verified between every scenario
-- [ ] Instant mode verified for every scenario
+- [x] payment-success — full fan-out, all green
+- [x] burst — 10 concurrent dots, partitioned
+- [x] auth-approved-capture — two-phase, two events at Merchant
+- [x] auth-declined — dot stops at Card Network
+- [x] card-network-timeout — countdown in log, fail-fast
+- [x] duplicate-sequential — second dot stops at Payment API
+- [x] concurrent-duplicates — two dots arrive simultaneously, one rejected
+- [x] merchant-retry — same outcome, log shows idempotency key match
+- [x] partial-failure — Risk Engine DLQs, others complete
+- [x] consumer-redelivery — redelivery absorbed, no double post
+- [x] poison-message — dot disappears at Event Bus, stream continues
+- [x] slow-consumer — ack timeout, redelivery, idempotency
+- [x] webhook-retry-backoff — 3 attempts, succeeds on 3rd, jitter in log
+- [x] max-retries-dlq — 5 failures, DLQ: 1, Replay appears
+- [x] circuit-breaker — CB badge cycles CLOSED → OPEN → HALF-OPEN → CLOSED
+- [x] dlq-replay — re-enters at Outbox Worker, same corr ID in log
+- [x] reconciliation-drift — DRIFT badge on Ledger
+- [x] outbox-gap — gap then recovery, nothing lost
+- [x] non-critical-consumer-down — Notification DLQs, payment completes
+- [x] rate-limit — dot stops at API Gateway, 429 in log
+- [x] backpressure — queue depth grows and drains
+- [x] Reset verified between every scenario
+- [x] Instant mode verified for every scenario
+- [ ] Manual Firefox + Safari spot-check (automated verification covers Chromium/Chrome via scripts/verify-scenarios.mjs)
 
 ## M8 — Polish
 - [ ] `<title>console — payment processor internals</title>`
