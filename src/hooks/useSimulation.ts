@@ -3,7 +3,7 @@ import type { CBState, LogEntry, NodeId, NodeState, ScenarioStep, SimEvent, Spee
 import { cumulativeOffsets, runScenario } from '../engine/runner';
 import { getScenario } from '../engine/scenarios';
 import { resolvePath } from '../animation/topology';
-import { animateDot, clearDots, prefersReducedMotion, pulseNode } from '../animation/dot';
+import { animateDot, clearDots, pathLength, prefersReducedMotion, pulseNode } from '../animation/dot';
 import { NODES } from '../components/topology/nodes';
 
 export type SimStatus = 'idle' | 'running' | 'done';
@@ -16,20 +16,19 @@ export interface MerchantEvent {
 
 const MOVING_KINDS = new Set<ScenarioStep['kind']>(['traverse', 'fanout', 'webhook', 'dlq']);
 
-// Slows the whole simulation so 1× is comfortably watchable; higher = faster.
-const PACE = 0.5;
+// Dots travel at a constant velocity (px/sec at 1×), so every segment moves at the same
+// visual speed regardless of path length. Clamped so very short / very long paths stay watchable.
+const PX_PER_SEC = 300;
+const MIN_MOVE_MS = 280;
+const MAX_MOVE_MS = 1300;
 
-function pacedSpeed(speed: SpeedMultiplier): SpeedMultiplier {
-  return speed === Infinity ? Infinity : speed * PACE;
+function moveMs(lengthPx: number): number {
+  if (lengthPx <= 0) return MIN_MOVE_MS;
+  return Math.min(MAX_MOVE_MS, Math.max(MIN_MOVE_MS, (lengthPx / PX_PER_SEC) * 1000));
 }
 
 function idleNodeStates(): Record<NodeId, NodeState> {
   return Object.fromEntries(NODES.map((n) => [n.id, 'idle'])) as Record<NodeId, NodeState>;
-}
-
-function dotDuration(delayMs: number, speed: SpeedMultiplier): number {
-  if (speed === Infinity || prefersReducedMotion()) return 0;
-  return delayMs / speed;
 }
 
 export function useSimulation(speed: SpeedMultiplier) {
@@ -77,7 +76,7 @@ export function useSimulation(speed: SpeedMultiplier) {
       setStatus('running');
 
       const offsets = cumulativeOffsets(def);
-      const activeSpeed = pacedSpeed(speedRef.current);
+      const activeSpeed = speedRef.current;
       const svg = svgRef.current;
 
       const emit = (e: SimEvent) => {
@@ -92,11 +91,13 @@ export function useSimulation(speed: SpeedMultiplier) {
           if (svg && MOVING_KINDS.has(step.kind) && step.from) {
             const targets = Array.isArray(step.to) ? step.to : step.to ? [step.to] : [];
             const color = `var(--color-${step.from})`;
-            const duration = dotDuration(step.delayMs, activeSpeed);
+            const reduced = prefersReducedMotion();
             for (const target of targets) {
               const resolved = resolvePath(step.from, target);
               if (resolved) {
-                animateDot(svg, resolved.id, { color, durationMs: duration, reversed: resolved.reversed });
+                const durationMs =
+                  activeSpeed === Infinity || reduced ? 0 : moveMs(pathLength(svg, resolved.id)) / activeSpeed;
+                animateDot(svg, resolved.id, { color, durationMs, reversed: resolved.reversed });
               }
             }
           }
@@ -173,7 +174,20 @@ export function useSimulation(speed: SpeedMultiplier) {
         }
       };
 
-      runScenario(def, emit, activeSpeed, ac.signal).catch(() => undefined);
+      const resolveDelayMs = (step: ScenarioStep): number => {
+        if (svg && MOVING_KINDS.has(step.kind) && step.from) {
+          const targets = Array.isArray(step.to) ? step.to : step.to ? [step.to] : [];
+          let max = 0;
+          for (const t of targets) {
+            const r = resolvePath(step.from, t);
+            if (r) max = Math.max(max, moveMs(pathLength(svg, r.id)));
+          }
+          if (max > 0) return max;
+        }
+        return step.delayMs;
+      };
+
+      runScenario(def, emit, activeSpeed, { signal: ac.signal, resolveDelayMs }).catch(() => undefined);
     },
     [reset, setNode],
   );

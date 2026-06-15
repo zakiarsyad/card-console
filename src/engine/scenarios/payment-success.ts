@@ -18,6 +18,8 @@ export const paymentSuccess: ScenarioDefinition = {
       logEntry: { node: 'card-network', message: 'auth approved · auth_code=A4F2', level: 'info' } },
     { kind: 'traverse', from: 'payment-api', to: 'database', delayMs: 180,
       logEntry: { node: 'payment-api', message: 'idempotency OK · outbox row written · ack 200 in 3ms', level: 'info' } },
+    { kind: 'traverse', from: 'payment-api', to: 'outbox-worker', delayMs: 180,
+      logEntry: { node: 'outbox-worker', message: 'picks up undispatched outbox row', level: 'info' } },
     { kind: 'traverse', from: 'outbox-worker', to: 'event-bus', delayMs: 220,
       logEntry: { node: 'outbox-worker', message: 'SKIP LOCKED → publish payments.events.pay_syn_01 → mark dispatched', level: 'info' } },
     { kind: 'fanout', from: 'event-bus', to: ['ledger', 'risk-engine', 'notification-service', 'webhook-service'], delayMs: 250,

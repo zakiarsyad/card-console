@@ -14,6 +14,8 @@ export const backpressure: ScenarioDefinition = {
       logEntry: { node: 'api-gateway', message: '20× accepted within limit', level: 'info' } },
     { kind: 'traverse', from: 'api-gateway', to: 'payment-api', delayMs: 200,
       logEntry: { node: 'payment-api', message: '20 auths approved · outbox written', level: 'info' } },
+    { kind: 'traverse', from: 'payment-api', to: 'outbox-worker', delayMs: 180,
+      logEntry: { node: 'outbox-worker', message: 'picks up undispatched outbox rows', level: 'info' } },
     { kind: 'traverse', from: 'outbox-worker', to: 'event-bus', delayMs: 200,
       logEntry: { node: 'outbox-worker', message: 'publish 20 events', level: 'info' } },
     { kind: 'state', from: 'event-bus', delayMs: 200, meta: { queueDepth: 20 },

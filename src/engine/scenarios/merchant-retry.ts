@@ -20,6 +20,8 @@ export const merchantRetry: ScenarioDefinition = {
       logEntry: { node: 'payment-api', message: 'outbox written · processing complete on our end', level: 'info' } },
     { kind: 'log', from: 'payment-api', delayMs: 200,
       logEntry: { node: 'payment-api', message: 'merchant connection dropped before 200 received', level: 'warn' } },
+    { kind: 'traverse', from: 'payment-api', to: 'outbox-worker', delayMs: 180,
+      logEntry: { node: 'outbox-worker', message: 'picks up undispatched outbox row', level: 'info' } },
     { kind: 'traverse', from: 'outbox-worker', to: 'event-bus', delayMs: 200,
       logEntry: { node: 'outbox-worker', message: 'publish pay_syn_07', level: 'info' } },
     { kind: 'fanout', from: 'event-bus', to: ['ledger', 'risk-engine', 'notification-service', 'webhook-service'], delayMs: 240 },

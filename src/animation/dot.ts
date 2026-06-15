@@ -54,6 +54,11 @@ export function pulseNode(svg: SVGSVGElement, nodeId: string): void {
   gsap.fromTo(box, { opacity: 0.35 }, { opacity: 1, duration: 0.4, ease: 'power2.out' });
 }
 
+export function pathLength(svg: SVGSVGElement, pathId: string): number {
+  const path = svg.querySelector<SVGPathElement>(`#${pathId}`);
+  return path ? path.getTotalLength() : 0;
+}
+
 export function clearDots(svg: SVGSVGElement): void {
   gsap.killTweensOf(svg.querySelectorAll('.dot'));
   svg.querySelectorAll('.dot').forEach((d) => d.remove());

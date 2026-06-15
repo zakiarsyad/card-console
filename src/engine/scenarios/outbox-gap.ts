@@ -18,6 +18,8 @@ export const outboxGap: ScenarioDefinition = {
       logEntry: { node: 'card-network', message: 'auth approved', level: 'info' } },
     { kind: 'traverse', from: 'payment-api', to: 'database', delayMs: 180,
       logEntry: { node: 'payment-api', message: 'outbox row written · dispatched=false (durable)', level: 'info' } },
+    { kind: 'traverse', from: 'payment-api', to: 'outbox-worker', delayMs: 180,
+      logEntry: { node: 'outbox-worker', message: 'picks up the outbox row', level: 'info' } },
     { kind: 'process', from: 'outbox-worker', delayMs: 200,
       logEntry: { node: 'outbox-worker', message: 'Outbox Worker crash before publish', level: 'error' } },
     { kind: 'terminate', from: 'outbox-worker', delayMs: 160,

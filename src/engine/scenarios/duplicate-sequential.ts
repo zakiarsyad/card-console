@@ -18,6 +18,8 @@ export const duplicateSequential: ScenarioDefinition = {
       logEntry: { node: 'card-network', message: 'auth approved · auth_code=C2D4', level: 'info' } },
     { kind: 'traverse', from: 'payment-api', to: 'database', delayMs: 160,
       logEntry: { node: 'payment-api', message: 'idempotency OK · outbox written · 200', level: 'info' } },
+    { kind: 'traverse', from: 'payment-api', to: 'outbox-worker', delayMs: 180,
+      logEntry: { node: 'outbox-worker', message: 'picks up undispatched outbox row', level: 'info' } },
     { kind: 'traverse', from: 'outbox-worker', to: 'event-bus', delayMs: 200,
       logEntry: { node: 'outbox-worker', message: 'publish payments.events.pay_syn_05', level: 'info' } },
     { kind: 'fanout', from: 'event-bus', to: ['ledger', 'risk-engine', 'notification-service', 'webhook-service'], delayMs: 240 },

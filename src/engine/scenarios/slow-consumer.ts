@@ -14,6 +14,8 @@ export const slowConsumer: ScenarioDefinition = {
       logEntry: { node: 'api-gateway', message: 'rate limit OK · HMAC verified', level: 'info' } },
     { kind: 'traverse', from: 'payment-api', to: 'database', delayMs: 200,
       logEntry: { node: 'payment-api', message: 'auth approved · outbox written', level: 'info' } },
+    { kind: 'traverse', from: 'payment-api', to: 'outbox-worker', delayMs: 180,
+      logEntry: { node: 'outbox-worker', message: 'picks up undispatched outbox row', level: 'info' } },
     { kind: 'traverse', from: 'outbox-worker', to: 'event-bus', delayMs: 200,
       logEntry: { node: 'outbox-worker', message: 'publish pay_syn_11 · ack wait 3s', level: 'info' } },
     { kind: 'fanout', from: 'event-bus', to: ['ledger', 'risk-engine', 'notification-service', 'webhook-service'], delayMs: 240 },

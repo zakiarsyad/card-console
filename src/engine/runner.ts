@@ -18,18 +18,27 @@ function wait(ms: number, signal?: AbortSignal): Promise<void> {
   });
 }
 
+export interface RunOptions {
+  signal?: AbortSignal;
+  resolveDelayMs?: (step: ScenarioDefinition['steps'][number], index: number) => number;
+}
+
 export async function runScenario(
   def: ScenarioDefinition,
   emit: (event: SimEvent) => void,
   speed: SpeedMultiplier,
-  signal?: AbortSignal,
+  options: AbortSignal | RunOptions = {},
 ): Promise<void> {
+  const opts: RunOptions = options instanceof AbortSignal ? { signal: options } : options;
+  const { signal, resolveDelayMs } = opts;
+
   for (let index = 0; index < def.steps.length; index++) {
     if (signal?.aborted) return;
     const step = def.steps[index];
     emit({ type: 'step:start', step, index });
 
-    const ms = scaledDelay(step.delayMs, speed);
+    const baseMs = resolveDelayMs ? resolveDelayMs(step, index) : step.delayMs;
+    const ms = scaledDelay(baseMs, speed);
     if (step.kind === 'fanout' && Array.isArray(step.to)) {
       await Promise.all(step.to.map(() => wait(ms, signal)));
     } else {
