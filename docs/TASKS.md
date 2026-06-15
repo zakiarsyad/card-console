@@ -34,33 +34,33 @@ Living checklist. Check off as you go. Sync with PLAN.md.
 - [x] Speed control in pipeline header (0.5×, 1×, 2×, instant)
 
 ## M3 — Simulation engine
-- [ ] `src/engine/runner.ts` — `runScenario()` implemented
-- [ ] Handles all step kinds: `traverse`, `process`, `fanout`, `retry`, `terminate`, `state`, `log`, `dlq`, `webhook`
-- [ ] `fanout` runs all targets via `Promise.all`
-- [ ] Speed multiplier: `actualDelay = step.delayMs / speedMultiplier`; Infinity = 0ms
-- [ ] All 21 scenario definitions completed with full steps + log entries + timings:
-  - [ ] `payment-success.ts`
-  - [ ] `burst.ts`
-  - [ ] `auth-approved-capture.ts`
-  - [ ] `auth-declined.ts`
-  - [ ] `card-network-timeout.ts`
-  - [ ] `duplicate-sequential.ts`
-  - [ ] `concurrent-duplicates.ts`
-  - [ ] `merchant-retry.ts`
-  - [ ] `partial-failure.ts`
-  - [ ] `consumer-redelivery.ts`
-  - [ ] `poison-message.ts`
-  - [ ] `slow-consumer.ts`
-  - [ ] `webhook-retry-backoff.ts`
-  - [ ] `max-retries-dlq.ts`
-  - [ ] `circuit-breaker.ts`
-  - [ ] `dlq-replay.ts`
-  - [ ] `reconciliation-drift.ts`
-  - [ ] `outbox-gap.ts`
-  - [ ] `non-critical-consumer-down.ts`
-  - [ ] `rate-limit.ts`
-  - [ ] `backpressure.ts`
-- [ ] Unit tests: step ordering, fanout parallelism, instant mode, reset
+- [x] `src/engine/runner.ts` — `runScenario()` implemented
+- [x] Handles all step kinds: `traverse`, `process`, `fanout`, `retry`, `terminate`, `state`, `log`, `dlq`, `webhook`
+- [x] `fanout` runs all targets via `Promise.all`
+- [x] Speed multiplier: `actualDelay = step.delayMs / speedMultiplier`; Infinity = 0ms
+- [x] All 21 scenario definitions completed with full steps + log entries + timings:
+  - [x] `payment-success.ts`
+  - [x] `burst.ts`
+  - [x] `auth-approved-capture.ts`
+  - [x] `auth-declined.ts`
+  - [x] `card-network-timeout.ts`
+  - [x] `duplicate-sequential.ts`
+  - [x] `concurrent-duplicates.ts`
+  - [x] `merchant-retry.ts`
+  - [x] `partial-failure.ts`
+  - [x] `consumer-redelivery.ts`
+  - [x] `poison-message.ts`
+  - [x] `slow-consumer.ts`
+  - [x] `webhook-retry-backoff.ts`
+  - [x] `max-retries-dlq.ts`
+  - [x] `circuit-breaker.ts`
+  - [x] `dlq-replay.ts`
+  - [x] `reconciliation-drift.ts`
+  - [x] `outbox-gap.ts`
+  - [x] `non-critical-consumer-down.ts`
+  - [x] `rate-limit.ts`
+  - [x] `backpressure.ts`
+- [x] Unit tests: step ordering, fanout parallelism, instant mode, reset
 
 ## M4 — Animation layer
 - [ ] `src/animation/topology.ts` — `PATH_IDS` for all 12 node pairs

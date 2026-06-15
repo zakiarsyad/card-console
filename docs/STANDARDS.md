@@ -2,6 +2,41 @@
 
 Quality bar for the simulation. A milestone isn't done until it meets these.
 
+## Implementation principles
+
+How every file should be written. These apply before any milestone-specific rule below.
+
+- **Small** — a component, function, or module does one thing. If a file needs a section comment
+  to explain its parts, it's two files. Prefer many small files over few large ones.
+- **Simple over clever** — write the obvious version first. No abstraction until the same shape
+  appears three times. A junior reader should follow it on first pass.
+- **Write it, don't import it** — do not add a library or reach for a third-party helper when the
+  same thing can be hand-written more simply and at least as fast. A few lines of plain TypeScript
+  beat a dependency, its types, its bundle weight, and its API surface. This applies to utilities
+  (formatting, clamping, debouncing, class-name joining, deep-equality, id generation) — write the
+  three lines. Reserve dependencies for genuinely hard, load-bearing problems: React for the view,
+  GSAP MotionPath for path animation (per `DESIGN.md`/`ARCHITECTURE.md`). When a dep *is* added,
+  it must earn it — non-trivial to get right by hand, and worth the weight against the Performance
+  budget.
+- **No complex logic in components** — components render props and wire callbacks; they hold no
+  business logic. Logic lives in the engine (pure) or hooks (state). A component with branching
+  beyond simple conditional rendering is a smell.
+- **Data over code** — express behaviour as data the runner interprets (scenarios are data, not
+  functions). Adding a case should mean adding data, not writing new control flow.
+- **Composition over configuration** — build from small pieces rather than one component with
+  many flags. No boolean-prop explosions.
+- **Performant by construction** — no work in render that belongs in a memo or effect; no new
+  object/array/function identities passed to memoized children; animation touches the DOM
+  directly, never React state per frame.
+- **Maintainable** — names carry the meaning (no "what" comments); types are explicit and narrow
+  (no `any`); dead code and unused props are deleted, not commented out.
+- **Pure where possible** — the engine and any helper that can be pure, is. Side effects live at
+  the edges (animation layer, hooks). Pure code is the only code we unit-test directly.
+- **One source of truth** — state has a single owner; derive, don't duplicate. No syncing two
+  copies of the same value.
+- **No premature generality** — solve the 21 scenarios in front of us, not a hypothetical 100th.
+  Delete speculative options.
+
 ## Engineering
 
 **Engine correctness**
@@ -83,6 +118,37 @@ Bad:  `+120ms  LEDGER  already processed`
 - First Contentful Paint under 1.5s on a 4G connection
 - No layout shift after initial paint
 - GSAP is the only animation library — no duplicates
+
+## SEO & AEO
+
+The app is a client-rendered SPA, so crawlers and AI answer engines see only what's in the
+served HTML before JS runs. The describing content — what this is, which concepts each scenario
+demonstrates — must be reachable without executing the simulation.
+
+**SEO (search engines)**
+- `index.html` `<head>` carries: unique `<title>`, `<meta name="description">`, `<link rel="canonical">`
+- Open Graph + Twitter Card tags (`og:title`, `og:description`, `og:image`, `twitter:card`) with a
+  real preview image in `public/`
+- `public/robots.txt` and a `sitemap.xml` (single URL is fine) ship with the build
+- One `<h1>` describing the page; scenario groups use real heading levels, not styled `<div>`s
+- Semantic landmarks — `<main>`, `<nav>` for the scenario list — not `<div>` soup
+- All meaningful text is real text, never baked into the SVG or images alone
+
+**AEO (AI answer engines)**
+- JSON-LD `<script type="application/ld+json">` describing the app (`WebApplication` /
+  `SoftwareApplication`) and, where it fits, the concepts covered
+- Each scenario's `concept` and `description` (already in `ScenarioDefinition`) render as readable
+  text — these are the answer-worthy units; an engine should be able to extract "what demonstrates
+  idempotency" from the markup
+- Self-contained phrasing: each concept description stands alone without requiring the animation
+  to be understood (an answer engine quotes text, it doesn't watch dots move)
+- A `public/llms.txt` summarising the project and linking the key concepts
+- Headings phrased as the questions a reader would ask ("What is a dead-letter queue?") where it
+  reads naturally
+
+**Constraint**
+- None of this adds runtime weight that breaks the Performance budget above — metadata and
+  structured data are static, not shipped JS
 
 ## Accessibility
 
