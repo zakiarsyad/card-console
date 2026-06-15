@@ -16,6 +16,13 @@ export interface MerchantEvent {
 
 const MOVING_KINDS = new Set<ScenarioStep['kind']>(['traverse', 'fanout', 'webhook', 'dlq']);
 
+// Slows the whole simulation so 1× is comfortably watchable; higher = faster.
+const PACE = 0.5;
+
+function pacedSpeed(speed: SpeedMultiplier): SpeedMultiplier {
+  return speed === Infinity ? Infinity : speed * PACE;
+}
+
 function idleNodeStates(): Record<NodeId, NodeState> {
   return Object.fromEntries(NODES.map((n) => [n.id, 'idle'])) as Record<NodeId, NodeState>;
 }
@@ -70,7 +77,7 @@ export function useSimulation(speed: SpeedMultiplier) {
       setStatus('running');
 
       const offsets = cumulativeOffsets(def);
-      const activeSpeed = speedRef.current;
+      const activeSpeed = pacedSpeed(speedRef.current);
       const svg = svgRef.current;
 
       const emit = (e: SimEvent) => {

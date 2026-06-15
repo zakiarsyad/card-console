@@ -107,7 +107,7 @@ function RetryArc() {
   const ex = webhook.cx + NODE_W / 2;
   const ay = webhook.cy - 10;
   const by = webhook.cy + 10;
-  const d = `M ${ex} ${ay} C ${ex + 40} ${ay - 6}, ${ex + 40} ${by + 6}, ${ex} ${by}`;
+  const d = `M ${ex} ${ay} C ${ex + 26} ${ay - 5}, ${ex + 26} ${by + 5}, ${ex} ${by}`;
   return <path className="retry-arc" d={d} fill="none" stroke="var(--color-webhook-service)" />;
 }
 

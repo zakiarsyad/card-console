@@ -19,17 +19,17 @@ export interface NodeMeta {
 }
 
 export const NODES: NodeMeta[] = [
-  { id: 'merchant', label: 'Merchant', sublabel: 'external', cx: 92, cy: 60, tier: 'primary' },
-  { id: 'api-gateway', label: 'API Gateway', sublabel: 'rate limit · HMAC', cx: 300, cy: 60, tier: 'primary' },
-  { id: 'payment-api', label: 'Payment API', sublabel: 'idempotency · outbox', cx: 520, cy: 60, tier: 'primary', tinted: true, hasDb: true },
-  { id: 'card-network', label: 'Card Network', sublabel: 'Visa / MC', cx: 824, cy: 60, tier: 'primary' },
-  { id: 'database', label: 'Database', sublabel: 'Postgres', cx: 400, cy: 192, tier: 'secondary' },
-  { id: 'outbox-worker', label: 'Outbox Worker', sublabel: 'SKIP LOCKED', cx: 600, cy: 192, tier: 'secondary' },
-  { id: 'event-bus', label: 'Event Bus', sublabel: 'NATS JetStream', cx: 600, cy: 322, tier: 'secondary' },
-  { id: 'ledger', label: 'Ledger', sublabel: 'double-entry', cx: 152, cy: 452, tier: 'primary', tinted: true, hasDb: true },
-  { id: 'risk-engine', label: 'Risk Engine', sublabel: 'fraud scoring', cx: 392, cy: 452, tier: 'primary', tinted: true, hasDb: true },
-  { id: 'notification-service', label: 'Notification', sublabel: 'email / SMS', cx: 632, cy: 452, tier: 'primary', tinted: true, hasDb: true },
-  { id: 'webhook-service', label: 'Webhook Service', sublabel: 'HMAC · retry · CB', cx: 884, cy: 452, tier: 'primary', tinted: true },
+  { id: 'merchant', label: 'Merchant', sublabel: 'external', cx: 100, cy: 62, tier: 'primary' },
+  { id: 'api-gateway', label: 'API Gateway', sublabel: 'rate limit · HMAC', cx: 310, cy: 62, tier: 'primary' },
+  { id: 'payment-api', label: 'Payment API', sublabel: 'idempotency · outbox', cx: 530, cy: 62, tier: 'primary', tinted: true, hasDb: true },
+  { id: 'card-network', label: 'Card Network', sublabel: 'Visa / MC', cx: 850, cy: 62, tier: 'primary' },
+  { id: 'database', label: 'Database', sublabel: 'Postgres', cx: 410, cy: 196, tier: 'secondary' },
+  { id: 'outbox-worker', label: 'Outbox Worker', sublabel: 'SKIP LOCKED', cx: 640, cy: 196, tier: 'secondary' },
+  { id: 'event-bus', label: 'Event Bus', sublabel: 'NATS JetStream', cx: 640, cy: 322, tier: 'secondary' },
+  { id: 'ledger', label: 'Ledger', sublabel: 'double-entry', cx: 150, cy: 454, tier: 'primary', tinted: true, hasDb: true },
+  { id: 'risk-engine', label: 'Risk Engine', sublabel: 'fraud scoring', cx: 390, cy: 454, tier: 'primary', tinted: true, hasDb: true },
+  { id: 'notification-service', label: 'Notification', sublabel: 'email / SMS', cx: 640, cy: 454, tier: 'primary', tinted: true, hasDb: true },
+  { id: 'webhook-service', label: 'Webhook Service', sublabel: 'HMAC · retry · CB', cx: 884, cy: 454, tier: 'primary', tinted: true },
   { id: 'dlq', label: 'DLQ', sublabel: 'dead-letter', cx: 500, cy: 592, tier: 'deadend' },
 ];
 
@@ -51,20 +51,32 @@ const left = (id: NodeId): Point => ({ x: node(id).cx - NODE_W / 2, y: node(id).
 const top = (id: NodeId): Point => ({ x: node(id).cx, y: node(id).cy - NODE_H / 2 });
 const bottom = (id: NodeId): Point => ({ x: node(id).cx, y: node(id).cy + NODE_H / 2 });
 
-const line = (a: Point, b: Point) => `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
-const curve = (a: Point, b: Point, c1: Point, c2: Point) =>
-  `M ${a.x} ${a.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${b.x} ${b.y}`;
+const n1 = (v: number) => Math.round(v * 10) / 10;
 
-const fanout = (to: NodeId) => {
-  const a = bottom('event-bus');
-  const b = top(to);
-  return curve(a, b, { x: a.x, y: a.y + 52 }, { x: b.x, y: b.y - 52 });
-};
+function roundedPath(pointsRaw: Point[], radius = 12): string {
+  const points = pointsRaw.filter(
+    (p, i) => i === 0 || p.x !== pointsRaw[i - 1].x || p.y !== pointsRaw[i - 1].y,
+  );
+  if (points.length < 2) return '';
 
-const dead = (from: NodeId, target: Point) => {
-  const a = bottom(from);
-  return curve(a, target, { x: a.x, y: a.y + 52 }, { x: target.x, y: target.y - 44 });
-};
+  let d = `M ${n1(points[0].x)} ${n1(points[0].y)}`;
+  for (let i = 1; i < points.length - 1; i++) {
+    const a = points[i - 1];
+    const b = points[i];
+    const c = points[i + 1];
+    const inLen = Math.hypot(b.x - a.x, b.y - a.y);
+    const outLen = Math.hypot(c.x - b.x, c.y - b.y);
+    const r = Math.min(radius, inLen / 2, outLen / 2);
+    const inX = b.x - ((b.x - a.x) / inLen) * r;
+    const inY = b.y - ((b.y - a.y) / inLen) * r;
+    const outX = b.x + ((c.x - b.x) / outLen) * r;
+    const outY = b.y + ((c.y - b.y) / outLen) * r;
+    d += ` L ${n1(inX)} ${n1(inY)} Q ${n1(b.x)} ${n1(b.y)} ${n1(outX)} ${n1(outY)}`;
+  }
+  const last = points[points.length - 1];
+  d += ` L ${n1(last.x)} ${n1(last.y)}`;
+  return d;
+}
 
 export interface Edge {
   id: string;
@@ -78,54 +90,68 @@ export interface Edge {
 function edge(
   from: NodeId,
   to: NodeId,
-  d: string,
+  points: Point[],
   opts: { dashed?: boolean; stroke?: string } = {},
 ): Edge {
   return {
     id: `path-${from}-${to}`,
     from,
     to,
-    d,
+    d: roundedPath(points),
     dashed: opts.dashed ?? false,
     stroke: opts.stroke ?? `var(--color-${from})`,
   };
 }
 
+const FANOUT_BUS_Y = 398;
+const DLQ_BUS_Y = 546;
+const DROP_Y = 132;
+const RETURN_X = 988;
+const RETURN_Y = 26;
+
+const fanoutPoints = (to: NodeId): Point[] => [
+  bottom('event-bus'),
+  { x: node('event-bus').cx, y: FANOUT_BUS_Y },
+  { x: node(to).cx, y: FANOUT_BUS_Y },
+  top(to),
+];
+
+const deadPoints = (from: NodeId): Point[] => [
+  bottom(from),
+  { x: node(from).cx, y: DLQ_BUS_Y },
+  { x: node('dlq').cx, y: DLQ_BUS_Y },
+  top('dlq'),
+];
+
 export const EDGES: Edge[] = [
-  edge('merchant', 'api-gateway', line(right('merchant'), left('api-gateway'))),
-  edge('api-gateway', 'payment-api', line(right('api-gateway'), left('payment-api'))),
-  edge('payment-api', 'card-network', line(right('payment-api'), left('card-network'))),
-  edge(
-    'payment-api',
-    'database',
-    curve(bottom('payment-api'), top('database'), { x: 520, y: 130 }, { x: 400, y: 130 }),
-  ),
-  edge(
-    'payment-api',
-    'outbox-worker',
-    curve(bottom('payment-api'), top('outbox-worker'), { x: 520, y: 130 }, { x: 600, y: 130 }),
-  ),
-  edge('outbox-worker', 'event-bus', line(bottom('outbox-worker'), top('event-bus'))),
-  edge('event-bus', 'ledger', fanout('ledger')),
-  edge('event-bus', 'risk-engine', fanout('risk-engine')),
-  edge('event-bus', 'notification-service', fanout('notification-service')),
-  edge('event-bus', 'webhook-service', fanout('webhook-service')),
-  edge(
-    'webhook-service',
-    'merchant',
-    curve(top('webhook-service'), top('merchant'), { x: 968, y: 168 }, { x: 236, y: 2 }),
-    { stroke: 'var(--color-webhook-service)' },
-  ),
-  edge('webhook-service', 'dlq', dead('webhook-service', { x: 528, y: top('dlq').y }), {
-    dashed: true,
-    stroke: 'var(--color-dlq)',
-  }),
-  edge('risk-engine', 'dlq', dead('risk-engine', { x: 474, y: top('dlq').y }), {
-    dashed: true,
-    stroke: 'var(--color-dlq)',
-  }),
-  edge('notification-service', 'dlq', dead('notification-service', { x: 500, y: top('dlq').y }), {
-    dashed: true,
-    stroke: 'var(--color-dlq)',
-  }),
+  edge('merchant', 'api-gateway', [right('merchant'), left('api-gateway')]),
+  edge('api-gateway', 'payment-api', [right('api-gateway'), left('payment-api')]),
+  edge('payment-api', 'card-network', [right('payment-api'), left('card-network')]),
+  edge('payment-api', 'database', [
+    { x: 510, y: bottom('payment-api').y },
+    { x: 510, y: DROP_Y },
+    { x: node('database').cx, y: DROP_Y },
+    top('database'),
+  ]),
+  edge('payment-api', 'outbox-worker', [
+    { x: 552, y: bottom('payment-api').y },
+    { x: 552, y: DROP_Y },
+    { x: node('outbox-worker').cx, y: DROP_Y },
+    top('outbox-worker'),
+  ]),
+  edge('outbox-worker', 'event-bus', [bottom('outbox-worker'), top('event-bus')]),
+  edge('event-bus', 'ledger', fanoutPoints('ledger')),
+  edge('event-bus', 'risk-engine', fanoutPoints('risk-engine')),
+  edge('event-bus', 'notification-service', fanoutPoints('notification-service')),
+  edge('event-bus', 'webhook-service', fanoutPoints('webhook-service')),
+  edge('webhook-service', 'merchant', [
+    right('webhook-service'),
+    { x: RETURN_X, y: node('webhook-service').cy },
+    { x: RETURN_X, y: RETURN_Y },
+    { x: node('merchant').cx, y: RETURN_Y },
+    top('merchant'),
+  ], { stroke: 'var(--color-webhook-service)' }),
+  edge('webhook-service', 'dlq', deadPoints('webhook-service'), { dashed: true, stroke: 'var(--color-dlq)' }),
+  edge('risk-engine', 'dlq', deadPoints('risk-engine'), { dashed: true, stroke: 'var(--color-dlq)' }),
+  edge('notification-service', 'dlq', deadPoints('notification-service'), { dashed: true, stroke: 'var(--color-dlq)' }),
 ];
